@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:3000/api/movies
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Origen",
+      "director": "Christopher Nolan",
+      "year": 2010,
+      "genre": "Ciencia ficción"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Creada: status 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('movieId', pm.response.json()._id);
+    language: text/javascript
+order: 3000

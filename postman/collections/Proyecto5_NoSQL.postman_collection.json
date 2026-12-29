@@ -1,0 +1,283 @@
+{
+  "info": {
+    "_postman_id": "9c1efc14-8f25-4b2d-9f31-5f5c2c7d5205",
+    "name": "Proyecto 5 - NoSQL Movies y Cinemas",
+    "description": "Pruebas del servidor, CRUD de películas y colección de cines.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 - Estado del servidor",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:27017/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "27017",
+          "path": []
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "01 - Listar películas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:27017/api/movies",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "27017",
+          "path": [
+            "api",
+            "movies"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Crear película",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:27017/api/movies",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "27017",
+          "path": [
+            "api",
+            "movies"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Origen\",\n  \"director\": \"Christopher Nolan\",\n  \"year\": 2010,\n  \"genre\": \"Ciencia ficción\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Creada: status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('movieId', pm.response.json()._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Buscar película creada",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:27017/api/movies/id/{{movieId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "27017",
+          "path": [
+            "api",
+            "movies",
+            "id",
+            "{{movieId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Actualizar película",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:27017/api/movies/{{movieId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "27017",
+          "path": [
+            "api",
+            "movies",
+            "{{movieId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Origen - edición\",\n  \"director\": \"Christopher Nolan\",\n  \"year\": 2010,\n  \"genre\": \"Ciencia ficción\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Actualizada: status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Eliminar película",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:27017/api/movies/{{movieId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "27017",
+          "path": [
+            "api",
+            "movies",
+            "{{movieId}}"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Eliminada: status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Listar cines",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:27017/api/cinemas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "27017",
+          "path": [
+            "api",
+            "cinemas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Crear cine",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:27017/api/cinemas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "27017",
+          "path": [
+            "api",
+            "cinemas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cine de ejemplo\",\n  \"city\": \"Sevilla\",\n  \"address\": \"Avenida de ejemplo, 1\",\n  \"screens\": 6,\n  \"phone\": \"900000000\",\n  \"movies\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Cine creado: status 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

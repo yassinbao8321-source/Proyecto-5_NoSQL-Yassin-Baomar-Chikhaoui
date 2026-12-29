@@ -1,0 +1,21 @@
+{
+  "name": "proyecto5-nosql-movies",
+  "version": "1.0.0",
+  "description": "API REST de películas y cines con Express, MongoDB y Mongoose",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "seed:movies": "node seeds/movies.seed.js",
+    "seed:cinemas": "node seeds/cinemas.seed.js",
+    "seed": "npm run seed:movies && npm run seed:cinemas"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

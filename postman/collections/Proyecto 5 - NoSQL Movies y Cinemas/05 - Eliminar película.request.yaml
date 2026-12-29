@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:3000/api/movies/{{movieId}}
+method: DELETE
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: "pm.test('Eliminada: status 200', () => pm.response.to.have.status(200));"
+    language: text/javascript
+order: 6000
